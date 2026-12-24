@@ -6,19 +6,19 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/quocthai07/lesson"><b>lesson</b></a> &nbsp; · &nbsp;
-  <a href="https://github.com/quocthai07/lesson/blob/main/stage_0_data_preparation/01_prepare_dataset.ipynb">Dataset</a> &nbsp; · &nbsp;
-  <a href="https://github.com/quocthai07/lesson/blob/main/stage_1_backbone/01_train_videomae.ipynb">VideoMAE</a> &nbsp; · &nbsp;
-  <a href="https://github.com/quocthai07/lesson/blob/main/stage2/stage_2a_motion/01_motion_concept_rebuild.ipynb">Motion analysis</a>
+  <a href="https://www.facebook.com/share/1BqMV37KV6/?mibextid=wwXIfr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-Facebook-dark.svg"><img src="assets/contact-Facebook-light.svg" width="54" alt="Facebook" title="Facebook"></picture></a> &nbsp;
+  <a href="https://github.com/quocthai07?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-Github-dark.svg"><img src="assets/contact-Github-light.svg" width="54" alt="GitHub" title="GitHub"></picture></a>
 </p>
 
 I'm an Information Technology student at **Ho Chi Minh City University of Education**. I study how computer vision models recognize classroom activities, especially when two actions look similar in a single frame.
+
+## Technology stack
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/tools-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
-  <img src="assets/tools-light.svg" width="100%" alt="Python for data preparation, PyTorch for VideoMAE, ViTPose for pose estimation and OpenCV for video processing.">
+  <img src="assets/tools-light.svg" width="100%" alt="Languages: Python, C#, TypeScript, Java. Computer vision &amp; ML: PyTorch, OpenCV, scikit-learn, Jupyter. Web &amp; mobile: React, React Native, Expo, Vite. Backend &amp; data: ASP.NET Core, EF Core, PostgreSQL, SQLite. Tools &amp; testing: Git, Docker, xUnit, Playwright">
 </picture>
 
 ## [lesson](https://github.com/quocthai07/lesson) · Classroom action recognition
