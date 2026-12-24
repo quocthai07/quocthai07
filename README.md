@@ -88,9 +88,23 @@ The Android app fetches two weeks of reminders and schedules them locally so stu
 
 *WinNux team project · React, ASP.NET Core, EF Core and PostgreSQL*
 
-University departments request souvenirs for events. Warehouse staff need to know what they can promise while approved orders are still on the shelf. The system tracks receipts, requests, handovers and stock counts in a shared inventory ledger.
+University departments request souvenirs for events. Warehouse staff need to know how many items they can still promise while approved orders await pickup.
 
-**How do we prevent two requests from claiming the same stock?** In a [documented concurrency test](https://github.com/quocthai07/HCMUE-warehouse-management#readme), two requests competed for ten cups. The first reserved seven. The second stayed pending when the service checked availability again and found only three left.
+#### System architecture and order flow
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/warehouse-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/warehouse-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/warehouse-dark.svg">
+  <img src="assets/warehouse-light.svg" width="100%" alt="React sends requests to the ASP.NET Core API, which uses EF Core and PostgreSQL. A department requests seven of ten cups. Manager approval reserves seven. A clerk prepares an issue slip for manager approval. At handover, seven leave the warehouse and three remain available.">
+</picture>
+
+**Why does availability stay at three after handover?** Approval sets seven cups aside. When the clerk confirms pickup, the system subtracts seven from both the physical count and the reserved count. The three unreserved cups remain available throughout.
+
+<details>
+<summary><b>How the system handles competing requests and repeated submissions</b></summary>
+
+In a [documented concurrency test](https://github.com/quocthai07/HCMUE-warehouse-management#readme), two requests competed for ten cups. The first reserved seven. The second stayed pending when the service checked availability again and found only three left.
 
 | Event | On hand | Reserved | Available |
 | --- | ---: | ---: | ---: |
@@ -98,6 +112,8 @@ University departments request souvenirs for events. Warehouse staff need to kno
 | Approve a request for seven | 10 | 7 | 3 |
 | Hand over the seven cups | 3 | 0 | 3 |
 
-The stock service locks the relevant item records during approval. A repeated handover leaves the balance unchanged. If one line in a multi-item handover fails, the transaction rolls back the entire issue.
+The [stock service](https://github.com/quocthai07/HCMUE-warehouse-management/blob/main/backend/Modules/Inventory/StockService.cs) locks the relevant item records during approval. A repeated handover leaves the balance unchanged. If one line in a multi-item handover fails, the transaction rolls back the entire issue.
+
+</details>
 
 [Backend](https://github.com/quocthai07/HCMUE-warehouse-management/tree/main/backend) · [React interface](https://github.com/quocthai07/HCMUE-warehouse-management/tree/main/frontend) · [Reservation tests](https://github.com/quocthai07/HCMUE-warehouse-management/tree/main/tests/Reservations)
