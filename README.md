@@ -28,13 +28,13 @@ I'm an Information Technology student at **Ho Chi Minh City University of Educat
 
 A student looking down at a desk could be doing either. In [lesson](https://github.com/quocthai07/lesson), I use two analyses of the same classroom videos to investigate this ambiguity. One predicts the activity. The other describes how the student moves.
 
-### Research pipeline
+### [Research pipeline](https://github.com/quocthai07/lesson#research-design)
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/pipeline-mobile-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/pipeline-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
-  <img src="assets/pipeline-light.svg" width="100%" alt="EduAction has 350 clips across seven activities. VideoMAE uses 16 frames per clip to predict an activity. A separate branch tracks 11 keypoints with ViTPose and groups motion windows into 24 concepts.">
+  <img src="assets/pipeline-light.svg" width="100%" alt="The EduAction subset has 350 clips across seven activities. VideoMAE uses 16 frames per clip to predict an activity. A separate branch tracks 11 keypoints with ViTPose and groups motion windows into 24 concepts.">
 </picture>
 
 [01 · Prepare EduAction](https://github.com/quocthai07/lesson/blob/main/stage_0_data_preparation/01_prepare_dataset.ipynb) &nbsp; · &nbsp; [02 · Train VideoMAE](https://github.com/quocthai07/lesson/blob/main/stage_1_backbone/01_train_videomae.ipynb) &nbsp; · &nbsp; [03 · Analyze motion](https://github.com/quocthai07/lesson/blob/main/stage2/stage_2a_motion/01_motion_concept_rebuild.ipynb)
@@ -57,7 +57,7 @@ On the first fold, VideoMAE correctly classified **59 of 70 test clips (84.3%)**
 <details>
 <summary><b>How I evaluated the model</b></summary>
 
-The dataset contains 350 clips across seven activities. I prepared five balanced folds. Each fold uses 224 training clips, 56 validation clips and 70 test clips.
+I used 350 clips from the [718-clip EduAction dataset](https://github.com/hhhhha-ops/EduAction-A-college-student-action-dataset-for-classroom-attention-estimation), with 50 clips per activity. I prepared five balanced folds. Each fold uses 224 training clips, 56 validation clips and 70 test clips.
 
 The matrix shows the **first fold only**. Each row contains ten test clips from one activity. The diagonal counts correct predictions, and the green cells show errors. Empty cells represent zero clips.
 
@@ -78,8 +78,26 @@ Five clips produced no visible keypoints in the recorded run. Those clips need r
 
 ## Software projects
 
-**[CampusMate](https://github.com/quocthai07/campusmate)** &nbsp; · &nbsp; React Native, ASP.NET Core<br>
+### [CampusMate](https://github.com/quocthai07/campusmate)
+
+*React Native and ASP.NET Core*
+
 The Android app fetches two weeks of reminders and schedules them locally so students can receive alerts offline. [Verification notes](https://github.com/quocthai07/campusmate/blob/main/docs/VERIFICATION.md)
 
-**[HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management)** &nbsp; · &nbsp; .NET, PostgreSQL<br>
-The system reserves items when a request is approved and deducts them at handover. Staff can see how many items are on the shelf and how many are still available.
+### [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management)
+
+*WinNux team project · React, ASP.NET Core, EF Core and PostgreSQL*
+
+University departments request souvenirs for events. Warehouse staff need to know what they can promise while approved orders are still on the shelf. The system tracks receipts, requests, handovers and stock counts in a shared inventory ledger.
+
+**How do we prevent two requests from claiming the same stock?** In a [documented concurrency test](https://github.com/quocthai07/HCMUE-warehouse-management#readme), two requests competed for ten cups. The first reserved seven. The second stayed pending when the service checked availability again and found only three left.
+
+| Event | On hand | Reserved | Available |
+| --- | ---: | ---: | ---: |
+| Receive ten cups | 10 | 0 | 10 |
+| Approve a request for seven | 10 | 7 | 3 |
+| Hand over the seven cups | 3 | 0 | 3 |
+
+The stock service locks the relevant item records during approval. A repeated handover leaves the balance unchanged. If one line in a multi-item handover fails, the transaction rolls back the entire issue.
+
+[Backend](https://github.com/quocthai07/HCMUE-warehouse-management/tree/main/backend) · [React interface](https://github.com/quocthai07/HCMUE-warehouse-management/tree/main/frontend) · [Reservation tests](https://github.com/quocthai07/HCMUE-warehouse-management/tree/main/tests/Reservations)
