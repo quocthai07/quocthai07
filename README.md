@@ -24,9 +24,26 @@ I'm an Information Technology student at **Ho Chi Minh City University of Educat
 
 ## [lesson](https://github.com/quocthai07/lesson) · Classroom action recognition
 
-**When a student looks down, what distinguishes writing from using a phone?**
+**Can wrist movement help distinguish writing from using a phone?**
 
-In [EduAction](https://github.com/quocthai07/lesson/blob/main/stage_0_data_preparation/01_prepare_dataset.ipynb), both activities can involve a lowered head and a hand near the desk. I fine-tuned [VideoMAE](https://github.com/quocthai07/lesson/blob/main/stage_1_backbone/01_train_videomae.ipynb) on classroom clips and examined which activities it confused. In a separate [pose analysis](https://github.com/quocthai07/lesson/blob/main/stage2/stage_2a_motion/01_motion_concept_rebuild.ipynb), I track 11 upper-body keypoints to describe movements of the head, shoulders and wrists.
+A student looking down at a desk could be doing either. In [lesson](https://github.com/quocthai07/lesson), I use two analyses of the same classroom videos to investigate this ambiguity. One predicts the activity. The other describes how the student moves.
+
+### Research pipeline
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/pipeline-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/pipeline-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
+  <img src="assets/pipeline-light.svg" width="100%" alt="EduAction has 350 clips across seven activities. VideoMAE uses 16 frames per clip to predict an activity. A separate branch tracks 11 keypoints with ViTPose and groups motion windows into 24 concepts.">
+</picture>
+
+[01 · Prepare EduAction](https://github.com/quocthai07/lesson/blob/main/stage_0_data_preparation/01_prepare_dataset.ipynb) &nbsp; · &nbsp; [02 · Train VideoMAE](https://github.com/quocthai07/lesson/blob/main/stage_1_backbone/01_train_videomae.ipynb) &nbsp; · &nbsp; [03 · Analyze motion](https://github.com/quocthai07/lesson/blob/main/stage2/stage_2a_motion/01_motion_concept_rebuild.ipynb)
+
+I use **VideoMAE** to find clips where the predicted activity differs from the recorded label. To investigate those errors, I can return to the same clips and inspect **ViTPose** tracks of the head, shoulders and wrists.
+
+### Where the classifier made mistakes
+
+On the first fold, VideoMAE correctly classified **59 of 70 test clips (84.3%)**. It mistook one writing clip for phone use and one phone-use clip for writing.
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/matrix-mobile-dark.svg">
@@ -35,7 +52,7 @@ In [EduAction](https://github.com/quocthai07/lesson/blob/main/stage_0_data_prepa
   <img src="assets/matrix-light.svg" width="100%" alt="Fold 1 test accuracy was 84.3%, or 59 of 70 clips. Correct counts out of 10 were drinking 10, listening 8, phone use 9, sleeping 8, talking 8, computer use 8 and writing 8.">
 </picture>
 
-VideoMAE classified one writing clip as phone use and one phone-use clip as writing. **My next question** is whether wrist movement helps distinguish these two cases.
+**Next experiment.** Compare wrist trajectories in those two clips with correctly classified examples of both activities. The score above measures VideoMAE alone. Whether motion cues improve it remains an open question.
 
 <details>
 <summary><b>How I evaluated the model</b></summary>
@@ -51,7 +68,7 @@ The matrix shows the **first fold only**. Each row contains ten test clips from 
 <details>
 <summary><b>What pose tracking can tell us</b></summary>
 
-The motion notebook defines 24 movement concepts. To check whether the tracker follows the right person, I compare a skeleton overlay on the source video with the same skeleton on a blank background.
+I normalize movement by shoulder width and examine overlapping 30-frame windows. I fit FINCH clusters on training clips, then apply the same 24 motion concepts to validation and test clips. To check whether the tracker follows the right person, I compare a skeleton overlay on the source video with the same skeleton on a blank background.
 
 Five clips produced no visible keypoints in the recorded run. Those clips need review before I can interpret missing movement as stillness.
 
