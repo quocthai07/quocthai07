@@ -2,10 +2,11 @@
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/cover-mobile-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/cover-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.svg">
-  <img src="assets/cover-light.svg" width="100%" alt="Đổng Quốc Thái · Computer vision · Video understanding and human motion · HCMUE">
+  <img src="assets/cover-light.svg" width="100%" alt="Dong Quoc Thai · Computer vision · Video understanding and human motion · HCMUE">
 </picture>
 
 <p align="center">
+  <a href="mailto:dongquocthai.31082006@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-Gmail-dark.svg"><img src="assets/contact-Gmail-light.svg" width="54" alt="Gmail" title="Gmail"></picture></a> &nbsp;
   <a href="https://www.facebook.com/share/1BqMV37KV6/?mibextid=wwXIfr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-Facebook-dark.svg"><img src="assets/contact-Facebook-light.svg" width="54" alt="Facebook" title="Facebook"></picture></a> &nbsp;
   <a href="https://github.com/quocthai07?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-Github-dark.svg"><img src="assets/contact-Github-light.svg" width="54" alt="GitHub" title="GitHub"></picture></a>
 </p>
@@ -18,7 +19,7 @@ I'm an Information Technology student at **Ho Chi Minh City University of Educat
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg">
   <source media="(max-width: 700px)" srcset="assets/tools-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
-  <img src="assets/tools-light.svg" width="100%" alt="Languages: Python, C#, TypeScript, Java. Computer vision &amp; ML: PyTorch, OpenCV, scikit-learn, Jupyter. Web &amp; mobile: React, React Native, Expo, Vite. Backend &amp; data: ASP.NET Core, EF Core, PostgreSQL, SQLite. Tools &amp; testing: Git, Docker, xUnit, Playwright">
+  <img src="assets/tools-light.svg" width="100%" alt="Languages: Python, C#, JavaScript, TypeScript, Java, PHP. Web &amp; scripting: HTML, CSS, SQL, Bash, PowerShell. Vision &amp; ML: PyTorch, OpenCV, scikit-learn, Jupyter, Colab. Web &amp; mobile: React, React Native, Expo, Vite, Android. Backend &amp; data: ASP.NET Core, EF Core, PostgreSQL, SQLite, SQL Server. Tools &amp; testing: Git, Docker, xUnit, Playwright">
 </picture>
 
 ## [lesson](https://github.com/quocthai07/lesson) · Classroom action recognition
