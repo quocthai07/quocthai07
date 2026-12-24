@@ -80,9 +80,31 @@ Five clips produced no visible keypoints in the recorded run. Those clips need r
 
 ### [CampusMate](https://github.com/quocthai07/campusmate)
 
-*React Native and ASP.NET Core*
+*Android study planner · React Native, Expo, TypeScript, ASP.NET Core and PostgreSQL*
 
-The Android app fetches two weeks of reminders and schedules them locally so students can receive alerts offline. [Verification notes](https://github.com/quocthai07/campusmate/blob/main/docs/VERIFICATION.md)
+Students can plan a week of classes, track assignments by subject and use a Pomodoro timer to study. Each subject brings together its timetable, tasks, notes and files. The app awards points for focus sessions and tracks progress toward rewards.
+
+#### System architecture and reminder flow
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/campusmate-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="assets/campusmate-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/campusmate-dark.svg">
+  <img src="assets/campusmate-light.svg" width="100%" alt="The React Native app connects to one ASP.NET Core API backed by PostgreSQL. Its modules cover identity, subjects, tasks, materials, focus and reminders. For a Friday 16:00 deadline, Android schedules local alerts for Thursday at 16:00 and Friday at 14:00.">
+</picture>
+
+**What happens if a student loses connectivity before a deadline?** The app fetches the next 14 days of reminders and schedules them on the phone. With notification permission, Android can deliver those alerts offline. Changes to deadlines take effect on the device after the next successful sync.
+
+<details>
+<summary><b>How the API and phone keep reminders in sync</b></summary>
+
+1. The [reminder service](https://github.com/quocthai07/campusmate/blob/main/backend/Api/Modules/Reminders/ReminderService.cs) calculates alerts 30 minutes before classes and 24 hours and 2 hours before assignment deadlines.
+2. The [mobile client](https://github.com/quocthai07/campusmate/blob/main/mobile/src/api/reminders.ts) requests the upcoming alerts and checks their IDs and UTC timestamps.
+3. The [notification scheduler](https://github.com/quocthai07/campusmate/blob/main/mobile/src/features/reminders/notifications.ts) removes obsolete reminders and schedules future alerts. If the download fails, existing reminders stay in place.
+
+</details>
+
+[Android app](https://github.com/quocthai07/campusmate/tree/main/mobile) · [API modules](https://github.com/quocthai07/campusmate/tree/main/backend/Api/Modules) · [Verification notes](https://github.com/quocthai07/campusmate/blob/main/docs/VERIFICATION.md)
 
 ### [HCMUE Warehouse Management](https://github.com/quocthai07/HCMUE-warehouse-management)
 
